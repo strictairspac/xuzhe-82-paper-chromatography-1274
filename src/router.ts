@@ -7,6 +7,11 @@ import { routes } from './core/workspace'
 
 export default createRouter({
   history: createWebHistory(),
+  scrollBehavior(_to, _from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (_to.hash) return { el: _to.hash, top: 0 }
+    return { top: 0 }
+  },
   routes: [
     { path: routes[0], component: Overview },
     { path: routes[1], component: Records },

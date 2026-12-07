@@ -22,7 +22,8 @@
     "dev": "vite",
     "check": "vue-tsc --noEmit",
     "build": "npm run check && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:cards": "rolldown scripts/cards-check.ts --bundle --format esm --platform node --file /tmp/xuzhe-cards-check.mjs && node --test /tmp/xuzhe-cards-check.mjs"
   },
   "engines": {
     "node": "22.23.4"
